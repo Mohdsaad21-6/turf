@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turf Time - Book Your Game</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+        /* Custom styles for the application */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Light gray-blue background */
+        }
+
+        /* Parallax effect styling */
+        .parallax-bg {
+            background-image: url('https://images.unsplash.com/photo-1551773822-2a615d3615e8?q=80&w=2070&auto=format&fit=crop');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            position: relative;
+        }
+        
+        /* Overlay for better text readability on parallax background */
+        .parallax-overlay {
+            background-color: rgba(0, 20, 0, 0.6);
+        }
+
+        /* Custom focus styles for better accessibility */
+        .form-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.4);
+            border-color: #22c55e;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        /* Style for filled star icons */
+        .feather-star.fill-current {
+            fill: currentColor;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header Section -->
+    <header id="header" class="bg-white/80 backdrop-blur-lg fixed top-0 left-0 right-0 z-50 shadow-md">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-green-600">
+                <i data-feather="play-circle" class="inline-block -mt-1"></i> Turf Time
+            </a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="text-gray-600 hover:text-green-600 transition duration-300">Home</a>
+                <a href="#about" class="text-gray-600 hover:text-green-600 transition duration-300">About</a>
+                <a href="#games" class="text-gray-600 hover:text-green-600 transition duration-300">Games</a>
+                <a href="#reviews" class="text-gray-600 hover:text-green-600 transition duration-300">Reviews</a>
+                <a href="#booking" class="text-gray-600 hover:text-green-600 transition duration-300">Book Now</a>
+                <a href="#contact" class="text-gray-600 hover:text-green-600 transition duration-300">Contact</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden focus:outline-none">
+                <i data-feather="menu" class="w-6 h-6 text-gray-600"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-4">
+            <a href="#home" class="block py-2 text-gray-600 hover:text-green-600">Home</a>
+            <a href="#about" class="block py-2 text-gray-600 hover:text-green-600">About</a>
+            <a href="#games" class="block py-2 text-gray-600 hover:text-green-600">Games</a>
+            <a href="#reviews" class="block py-2 text-gray-600 hover:text-green-600">Reviews</a>
+            <a href="#booking" class="block py-2 text-gray-600 hover:text-green-600">Book Now</a>
+            <a href="#contact" class="block py-2 text-gray-600 hover:text-green-600">Contact</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Section with Parallax Effect -->
+        <section id="home" class="parallax-bg h-screen flex items-center justify-center text-white">
+            <div class="parallax-overlay absolute top-0 left-0 right-0 bottom-0"></div>
+            <div class="text-center z-10 p-4">
+                <h1 class="text-4xl md:text-6xl font-extrabold mb-4 leading-tight">Your Game, Your Time, Your Turf.</h1>
+                <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto">Experience state-of-the-art turf facilities for your favorite sports. Book your slot online in just a few clicks!</p>
+                <a href="#booking" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300 transform hover:scale-105">
+                    Book a Slot Now
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Welcome to Turf Time</h2>
+                    <p class="text-gray-600 mt-2">The ultimate destination for sports enthusiasts.</p>
+                </div>
+                <div class="flex flex-wrap items-center -mx-4">
+                    <div class="w-full md:w-1/2 px-4 mb-8 md:mb-0">
+                        <img src="https://images.unsplash.com/photo-1599422484253-85b4a4335435?q=80&w=1932&auto=format&fit=crop" 
+                             alt="Modern turf facility with bright lights" 
+                             class="rounded-lg shadow-2xl w-full h-auto object-cover aspect-video"
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x400/f0f4f8/333?text=Image+Not+Found';">
+                    </div>
+                    <div class="w-full md:w-1/2 px-4">
+                        <h3 class="text-2xl font-semibold mb-4">Why Choose Us?</h3>
+                        <p class="text-gray-600 mb-6">At Turf Time, we provide top-quality, all-weather artificial turf suitable for a variety of sports. Our facilities are well-maintained, floodlit for night games, and equipped with all the amenities you need for a great game.</p>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="bg-green-100 text-green-600 p-2 rounded-full mr-4">
+                                    <i data-feather="check-circle" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Premium Quality Turf</h4>
+                                    <p class="text-gray-500">FIFA-approved turf for a professional playing experience.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-green-100 text-green-600 p-2 rounded-full mr-4">
+                                    <i data-feather="sun" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Floodlit Arena</h4>
+                                    <p class="text-gray-500">Play anytime, day or night, with our powerful LED floodlights.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-green-100 text-green-600 p-2 rounded-full mr-4">
+                                    <i data-feather="shield" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Safety First</h4>
+                                    <p class="text-gray-500">Our turf is designed to minimize injuries, providing a safe playing surface.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Games Section -->
+        <section id="games" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Choose Your Game</h2>
+                    <p class="text-gray-600 mt-2">Our multi-sport turf is perfect for...</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Game Card 1: Football -->
+                    <div class="bg-white rounded-lg shadow-lg text-center overflow-hidden transform hover:-translate-y-2 transition duration-300">
+                        <img src="https://images.unsplash.com/photo-1551956998-a6a74588e402?q=80&w=2070&auto=format&fit=crop" alt="Football on a turf" class="w-full h-48 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x200/f0f4f8/333?text=Football';">
+                        <div class="p-8">
+                            <h3 class="text-xl font-semibold mb-2">Football</h3>
+                            <p class="text-gray-600">Perfect for a 5-a-side or 7-a-side match with your friends.</p>
+                        </div>
+                    </div>
+                    <!-- Game Card 2: Cricket -->
+                    <div class="bg-white rounded-lg shadow-lg text-center overflow-hidden transform hover:-translate-y-2 transition duration-300">
+                         <img src="https://images.unsplash.com/photo-1599587630222-2a78105aa15f?q=80&w=2070&auto=format&fit=crop" alt="Cricket bat and ball on grass" class="w-full h-48 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x200/f0f4f8/333?text=Cricket';">
+                        <div class="p-8">
+                            <h3 class="text-xl font-semibold mb-2">Cricket</h3>
+                            <p class="text-gray-600">Enjoy a game of box cricket in our netted arena.</p>
+                        </div>
+                    </div>
+                    <!-- Game Card 3: Volleyball -->
+                    <div class="bg-white rounded-lg shadow-lg text-center overflow-hidden transform hover:-translate-y-2 transition duration-300">
+                         <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?q=80&w=1907&auto=format&fit=crop" alt="Volleyball over a net at sunset" class="w-full h-48 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x200/f0f4f8/333?text=Volleyball';">
+                        <div class="p-8">
+                            <h3 class="text-xl font-semibold mb-2">Volleyball</h3>
+                            <p class="text-gray-600">Spike it up! Our turf is also great for a friendly volleyball match.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Customer Reviews Section -->
+        <section id="reviews" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">What Our Players Say</h2>
+                    <p class="text-gray-600 mt-2">Real feedback from our happy customers.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Review Card 1 -->
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-lg flex flex-col">
+                        <p class="text-gray-600 italic mb-6 flex-grow">"Absolutely the best turf in the city! The quality is top-notch, and the booking process is so smooth. We play here every weekend."</p>
+                        <div class="flex items-center">
+                            <img src="https://images.unsplash.com/photo-1557862921-37829c790f19?q=80&w=2071&auto=format&fit=crop" alt="Reviewer Arjun Reddy" class="w-14 h-14 rounded-full mr-4 border-2 border-green-200 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/60x60/A7F3D0/15803D?text=AR';">
+                            <div>
+                                <h4 class="font-bold text-gray-800">Arjun Reddy</h4>
+                                <div class="flex text-yellow-500">
+                                    <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                                    <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                                    <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                                    <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                                    <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Review Card 2 -->
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-lg flex flex-col">
+                        <p class="text-gray-600 italic mb-6 flex-grow">"Great facility with excellent lighting for night games. The staff is very friendly and helpful. Highly recommended for cricket lovers."</p>
+                         <div class="flex items-center">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1887&auto=format&fit=crop" alt="Reviewer Priya Sharma" class="w-14 h-14 rounded-full mr-4 border-2 border-green-200 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/60x60/A7F3D0/15803D?text=PS';">
+                            <div>
+                                <h4 class="font-bold text-gray-800">Priya Sharma</h4>
+                                <div class="flex text-yellow-500">
+                                    <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                                    <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                                    <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                                    <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                                    <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Review Card 3 -->
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-lg flex flex-col">
+                        <p class="text-gray-600 italic mb-6 flex-grow">"Booking on their website was a breeze. The turf is well-maintained and safe for kids too. My son's birthday party here was a huge hit!"</p>
+                         <div class="flex items-center">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1887&auto=format&fit=crop" alt="Reviewer Vikram Kumar" class="w-14 h-14 rounded-full mr-4 border-2 border-green-200 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/60x60/A7F3D0/15803D?text=VK';">
+                            <div>
+                                <h4 class="font-bold text-gray-800">Vikram Kumar</h4>
+                                <div class="flex text-yellow-500">
+                                    <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                                    <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                                    <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                                    <i data-feather="star" class="w-5 h-5 fill-current"></i>
+                                    <i data-feather="star" class="w-5 h-5 text-gray-300 fill-current"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Section -->
+        <section id="booking" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Book Your Slot</h2>
+                    <p class="text-gray-600 mt-2">It's quick and easy. Select your preferred date, time, and game.</p>
+                </div>
+                <div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-2xl">
+                    <form id="booking-form" class="space-y-6">
+                        <!-- Step 1: Select Date -->
+                        <div>
+                            <label for="date" class="block text-lg font-medium text-gray-700 mb-2">1. Select a Date</label>
+                            <input type="date" id="date" name="date" class="form-input w-full p-3 border border-gray-300 rounded-lg shadow-sm transition duration-300" required>
+                        </div>
+
+                        <!-- Step 2: Select Time Slot -->
+                        <div>
+                            <label class="block text-lg font-medium text-gray-700 mb-2">2. Select a Time Slot (1-hour slots)</label>
+                            <div id="time-slots" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
+                                <!-- Time slots will be generated by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Select Game -->
+                        <div>
+                            <label class="block text-lg font-medium text-gray-700 mb-2">3. Select Game(s)</label>
+                            <div id="game-options" class="flex flex-wrap gap-4">
+                                <!-- Game options will be generated by JS -->
+                            </div>
+                        </div>
+                        
+                        <!-- Step 4: Your Details -->
+                        <div>
+                            <label class="block text-lg font-medium text-gray-700 mb-2">4. Your Details</label>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <input type="text" id="name" name="name" placeholder="Your Name" class="form-input w-full p-3 border border-gray-300 rounded-lg shadow-sm transition duration-300" required>
+                                <input type="tel" id="phone" name="phone" placeholder="Your Phone Number" class="form-input w-full p-3 border border-gray-300 rounded-lg shadow-sm transition duration-300" required>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="text-center pt-4">
+                            <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-10 rounded-full text-lg transition duration-300 w-full md:w-auto transform hover:scale-105">
+                                Confirm Booking
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Get In Touch</h2>
+                    <p class="text-gray-600 mt-2">We're here to help. Contact us for any queries.</p>
+                </div>
+                <div class="flex flex-wrap -mx-4">
+                    <div class="w-full lg:w-1/2 px-4 mb-8 lg:mb-0">
+                         <div class="bg-gray-50 p-8 rounded-lg shadow-lg h-full">
+                            <h3 class="text-2xl font-semibold mb-4">Contact Details</h3>
+                            <div class="space-y-4 text-gray-600">
+                                <p class="flex items-center"><i data-feather="map-pin" class="w-5 h-5 mr-3 text-green-600"></i>123 Sports Avenue, Cityville, ST 12345</p>
+                                <p class="flex items-center"><i data-feather="phone" class="w-5 h-5 mr-3 text-green-600"></i>(123) 456-7890</p>
+                                <p class="flex items-center"><i data-feather="mail" class="w-5 h-5 mr-3 text-green-600"></i>contact@turftime.com</p>
+                            </div>
+                            <div class="mt-6">
+                                <h4 class="font-semibold mb-2">Follow Us</h4>
+                                <div class="flex space-x-4">
+                                    <a href="#" class="text-gray-500 hover:text-green-600"><i data-feather="facebook" class="w-6 h-6"></i></a>
+                                    <a href="#" class="text-gray-500 hover:text-green-600"><i data-feather="instagram" class="w-6 h-6"></i></a>
+                                    <a href="#" class="text-gray-500 hover:text-green-600"><i data-feather="twitter" class="w-6 h-6"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/2 px-4">
+                        <div class="rounded-lg shadow-lg overflow-hidden h-full">
+                           <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.225882033878!2d144.9537353159042!3d-37.81720997975171!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad642af0f11fd81%3A0x5045675218ce7e0!2sMelbourne%20VIC%203000%2C%20Australia!5e0!3m2!1sen!2sus!4v1620312128915!5m2!1sen!2sus" 
+                                width="100%" 
+                                height="450" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy"
+                                class="h-full w-full">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- About Column -->
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-xl font-bold mb-4"><i data-feather="play-circle" class="inline-block -mt-1 mr-2"></i>Turf Time</h3>
+                    <p class="text-gray-400">The premier destination for sports lovers. We offer state-of-the-art, all-weather turf facilities for football, cricket, and volleyball. Book your game and experience the best.</p>
+                </div>
+                <!-- Quick Links Column -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition duration-300">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition duration-300">About Us</a></li>
+                        <li><a href="#games" class="text-gray-400 hover:text-white transition duration-300">Games</a></li>
+                        <li><a href="#booking" class="text-gray-400 hover:text-white transition duration-300">Book Now</a></li>
+                    </ul>
+                </div>
+                <!-- Contact Column -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact Us</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-start"><i data-feather="map-pin" class="w-5 h-5 mr-2 mt-1"></i><span>123 Sports Avenue, Cityville, ST 12345</span></li>
+                        <li class="flex items-center"><i data-feather="phone" class="w-5 h-5 mr-2"></i><span>(123) 456-7890</span></li>
+                        <li class="flex items-center"><i data-feather="mail" class="w-5 h-5 mr-2"></i><span>contact@turftime.com</span></li>
+                    </ul>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-feather="facebook" class="w-6 h-6"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-feather="instagram" class="w-6 h-6"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-feather="twitter" class="w-6 h-6"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-6 text-center text-gray-500">
+                <p>&copy; 2024 Turf Time. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Booking Confirmation Modal -->
+    <div id="confirmation-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[60] hidden p-4">
+        <div class="bg-white rounded-lg shadow-2xl p-8 max-w-md w-full text-center transform transition-all scale-95 opacity-0">
+            <div class="bg-green-100 text-green-600 rounded-full w-16 h-16 mx-auto flex items-center justify-center mb-4">
+                <i data-feather="check" class="w-10 h-10"></i>
+            </div>
+            <h2 class="text-2xl font-bold mb-2">Booking Confirmed!</h2>
+            <p class="text-gray-600 mb-4">Your slot has been successfully booked. We've sent a confirmation to your phone.</p>
+            <div id="booking-summary" class="text-left bg-gray-100 p-4 rounded-lg mb-6">
+                <!-- Summary will be injected here -->
+            </div>
+            <button id="close-modal" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-6 rounded-full transition duration-300">
+                Close
+            </button>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Feather Icons Initialization ---
+            feather.replace();
+
+            // --- Mobile Menu Toggle ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Close mobile menu when a link is clicked
+            document.querySelectorAll('#mobile-menu a, nav a, footer a[href^="#"]').forEach(link => {
+                link.addEventListener('click', () => {
+                    // Add a small delay to allow scroll to start before closing menu
+                    setTimeout(() => {
+                         if (!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                         }
+                    }, 100);
+                });
+            });
+
+            // --- Booking Form Logic ---
+            const bookingForm = document.getElementById('booking-form');
+            const dateInput = document.getElementById('date');
+            const timeSlotsContainer = document.getElementById('time-slots');
+            const gameOptionsContainer = document.getElementById('game-options');
+            
+            // --- State variables for booking ---
+            let selectedTime = null;
+            
+            // --- Set minimum date to today ---
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.setAttribute('min', today);
+
+            // --- Data for time slots and games ---
+            const timeSlotsData = [
+                '06:00 AM', '07:00 AM', '08:00 AM', '09:00 AM', '10:00 AM', '11:00 AM',
+                '12:00 PM', '01:00 PM', '02:00 PM', '03:00 PM', '04:00 PM', '05:00 PM',
+                '06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM', '10:00 PM', '11:00 PM'
+            ];
+
+            const gamesData = [
+                { id: 'football', name: 'Football', icon: '⚽' },
+                { id: 'cricket', name: 'Cricket', icon: '🏏' },
+                { id: 'volleyball', name: 'Volleyball', icon: '🏐' }
+            ];
+
+            // --- Generate Time Slots ---
+            timeSlotsData.forEach(time => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.textContent = time;
+                button.classList.add('p-2', 'border', 'rounded-lg', 'transition', 'duration-200', 'text-gray-700', 'bg-white', 'hover:bg-green-100', 'hover:border-green-400');
+                button.dataset.time = time;
+                timeSlotsContainer.appendChild(button);
+            });
+
+            // --- Generate Game Options ---
+            gamesData.forEach(game => {
+                const label = document.createElement('label');
+                label.htmlFor = `game-${game.id}`;
+                label.classList.add('flex', 'items-center', 'space-x-2', 'p-3', 'border', 'rounded-lg', 'cursor-pointer', 'transition', 'duration-200', 'bg-white', 'hover:bg-green-100', 'hover:border-green-400');
+                
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.id = `game-${game.id}`;
+                checkbox.name = 'games';
+                checkbox.value = game.name;
+                checkbox.classList.add('h-5', 'w-5', 'text-green-600', 'border-gray-300', 'rounded', 'focus:ring-green-500');
+
+                const span = document.createElement('span');
+                span.textContent = `${game.icon} ${game.name}`;
+
+                label.appendChild(checkbox);
+                label.appendChild(span);
+                gameOptionsContainer.appendChild(label);
+            });
+
+            // --- Handle Time Slot Selection ---
+            timeSlotsContainer.addEventListener('click', (e) => {
+                if (e.target.tagName === 'BUTTON') {
+                    // Remove selected style from all buttons
+                    Array.from(timeSlotsContainer.children).forEach(child => {
+                        child.classList.remove('bg-green-600', 'text-white', 'border-green-600');
+                        child.classList.add('bg-white', 'text-gray-700');
+                    });
+                    // Add selected style to the clicked button
+                    e.target.classList.add('bg-green-600', 'text-white', 'border-green-600');
+                    e.target.classList.remove('bg-white', 'text-gray-700');
+                    selectedTime = e.target.dataset.time;
+                }
+            });
+
+            // --- Form Submission ---
+            bookingForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const formData = new FormData(bookingForm);
+                const selectedDate = formData.get('date');
+                const selectedGames = formData.getAll('games');
+                const name = formData.get('name');
+                const phone = formData.get('phone');
+
+                // --- Validation ---
+                if (!selectedDate) {
+                    showError(dateInput, "Please select a date.");
+                    return;
+                }
+                if (!selectedTime) {
+                    alert("Please select a time slot."); // Simple alert for this, can be improved
+                    return;
+                }
+                if (selectedGames.length === 0) {
+                    alert("Please select at least one game.");
+                    return;
+                }
+                if (!name || !phone) {
+                    alert("Please fill in your name and phone number.");
+                    return;
+                }
+
+                // --- Show Confirmation Modal ---
+                const summaryContainer = document.getElementById('booking-summary');
+                summaryContainer.innerHTML = `
+                    <p><strong>Name:</strong> ${name}</p>
+                    <p><strong>Phone:</strong> ${phone}</p>
+                    <p><strong>Date:</strong> ${new Date(selectedDate + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                    <p><strong>Time:</strong> ${selectedTime}</p>
+                    <p><strong>Game(s):</strong> ${selectedGames.join(', ')}</p>
+                `;
+                
+                const modal = document.getElementById('confirmation-modal');
+                const modalContent = modal.querySelector('div > div');
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modalContent.classList.remove('scale-95', 'opacity-0');
+                }, 10); // Start transition
+            });
+
+            // --- Close Modal ---
+            const closeModalButton = document.getElementById('close-modal');
+            const modal = document.getElementById('confirmation-modal');
+            const modalContent = modal.querySelector('div > div');
+
+            closeModalButton.addEventListener('click', () => {
+                modalContent.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    resetForm();
+                }, 300); // Wait for transition to finish
+            });
+            
+            function resetForm() {
+                bookingForm.reset();
+                // Reset time slot selection
+                Array.from(timeSlotsContainer.children).forEach(child => {
+                    child.classList.remove('bg-green-600', 'text-white', 'border-green-600');
+                    child.classList.add('bg-white', 'text-gray-700');
+                });
+                selectedTime = null;
+            }
+
+            function showError(input, message) {
+                // A simple way to show an error, can be expanded
+                input.style.borderColor = 'red';
+                alert(message);
+                setTimeout(() => {
+                   input.style.borderColor = ''; 
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
